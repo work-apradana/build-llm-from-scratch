@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+
+# Data, tokens, tokenizers and models (large, downloaded or generated)
+data/
+
+# Settings with your own paths. Make them from config.example.env.
+config.local.env
+config.databricks.env
+.env
+
+# MLflow runs written locally
+mlruns/
+
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Assistant tooling
+.claude/
