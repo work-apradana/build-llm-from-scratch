@@ -20,7 +20,7 @@ In `train_tokenizer.py`, `main()` holds the flow (read stories, train, save, sho
 
 ## Run on a laptop or VM
 
-Needs [uv](https://docs.astral.sh/uv/). Run from the repo root (one level up). First copy `config.example.env` to `config.local.env`, which the scripts read by default. To use another file, add `--config <file>`.
+Needs [uv](https://docs.astral.sh/uv/). Run from the repo root (one level up). First copy `config.example.env` to `config.env`, which the scripts read by default. To use another file, add `--config <file>`.
 
 ```
 uv sync

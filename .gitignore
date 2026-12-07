@@ -9,7 +9,7 @@ __pycache__/
 data/
 
 # Settings with your own paths. Make them from config.example.env.
-config.local.env
+config.env
 config.databricks.env
 .env
 

@@ -20,14 +20,14 @@ Each part runs on its own and uses the output of the part before it. Each folder
 
 - Logic is in plain Python scripts that run anywhere.
 - Where a step needs Databricks-specific setup, a thin notebook next to it (the file ending in `_nb`) calls the same functions, one cell per step.
-- All paths and settings are in one config file: `config.local.env` on a laptop or VM, `config.databricks.env` on Databricks. Both are made from `config.example.env`.
+- All paths and settings are in one config file: `config.env` on a laptop or VM, `config.databricks.env` on Databricks. Both are made from `config.example.env`.
 
 ## Run on a laptop or VM
 
 Needs [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer. Run from the repo root.
 
 1. Install the dependencies: `uv sync`.
-2. Copy the settings: `cp config.example.env config.local.env`. Change the paths if you want.
+2. Copy the settings: `cp config.example.env config.env`. Change the paths if you want.
 3. Run the steps of a part in the order given in its README:
 
 ```

@@ -1,6 +1,6 @@
 """Train a byte-level BPE tokenizer and save it to TOKENIZER_PATH.
 
-Local or VM:  python train_tokenizer.py        (settings from config.local.env, or add --config <file>)
+Local or VM:  python train_tokenizer.py        (settings from config.env, or add --config <file>)
 Databricks:   run train_tokenizer_nb.py, which calls the functions below.
 """
 
@@ -53,8 +53,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--config",
-        default="config.local.env",
-        help="KEY=VALUE settings file (default: config.local.env in the current folder)",
+        default="config.env",
+        help="KEY=VALUE settings file (default: config.env in the current folder)",
     )
     args = parser.parse_args()
     assert os.path.exists(args.config), (
