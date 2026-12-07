@@ -3,6 +3,7 @@ name = "build-llm-from-scratch"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "databricks-sdk>=0.172.0",
     "huggingface-hub>=2.5.0",
     "numpy>=2.5.5",
     "python-dotenv>=1.2.4",
