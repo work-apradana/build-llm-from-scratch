@@ -1,6 +1,6 @@
 """Finetune the Part 2 base model on story questions and answers. The loss counts only the answer tokens.
 
-Needs sft_train.jsonl from build_dataset.py (in SFT_DIR/full) and the base model at BASE_MODEL_DIR.
+Needs sft_train.jsonl from build_dataset.py (in SFT_DIR/full) and the base model at SFT_BASE_MODEL_DIR.
 
 Local or VM:  python train.py                  (settings from config.env, or add --config <file>)
 Databricks:   run train_nb.py on Serverless GPU, which calls the functions below.
@@ -62,9 +62,9 @@ def get_tracker(settings):
 
 
 def load_base_model(settings, device):
-    model = GPT2LMHeadModel.from_pretrained(settings["BASE_MODEL_DIR"]).to(device)
+    model = GPT2LMHeadModel.from_pretrained(settings["SFT_BASE_MODEL_DIR"]).to(device)
     parameter_count = sum(p.numel() for p in model.parameters())
-    print(f"Loaded {settings['BASE_MODEL_DIR']} ({parameter_count:,} parameters)")
+    print(f"Loaded {settings['SFT_BASE_MODEL_DIR']} ({parameter_count:,} parameters)")
     return model
 
 
@@ -225,7 +225,7 @@ def train(
     with tracker.start_run(run_name=run_name):
         tracker.log_params(
             {
-                "base_model": settings["BASE_MODEL_DIR"],
+                "base_model": settings["SFT_BASE_MODEL_DIR"],
                 "epochs": epochs,
                 "batch_size": batch_size,
                 "learning_rate": settings["SFT_LEARNING_RATE"],

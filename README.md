@@ -12,7 +12,7 @@ The model is small and its answers are imperfect. The posts say so and show the 
 | 1 | Tokenizer | `part1_tokenizer` | yes |
 | 2 | Pretraining | `part2_pretrain` | yes |
 | 3 | Finetuning | `part3_finetune` | yes |
-| 4 | Evaluation | `part4_evaluate` | coming |
+| 4 | Evaluation | `part4_evaluate` | yes |
 
 Each part runs on its own and uses the output of the part before it. Each folder has its own README with the run order and settings.
 
